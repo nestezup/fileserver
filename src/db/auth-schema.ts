@@ -18,6 +18,10 @@ export const user = sqliteTable("user", {
   email: text("email").notNull().unique(),
   emailVerified: integer("emailVerified", { mode: "boolean" }).notNull().default(false),
   image: text("image"),
+  /** 부서 (예: 경영, 영업, 운영) */
+  department: text("department"),
+  /** 역할: admin(관리자, 모든 폴더) 또는 member(부서 권한만) */
+  role: text("role").notNull().default("member"),
   ...timestamps,
 });
 

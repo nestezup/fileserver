@@ -1,15 +1,10 @@
-import { headers } from "next/headers";
 import Link from "next/link";
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { auth } from "@/lib/auth";
+import { fileHref, folderHref, formatSize, getFolderListing, toFolderPath } from "@/lib/files";
+import { getAccess } from "@/lib/permissions";
+import { requireSession } from "@/lib/session";
 import { SignOutButton } from "./sign-out-button";
-import {
-  folderHref,
-  formatSize,
-  getFolderListing,
-  toFolderPath,
-} from "@/lib/files";
 
 export const metadata = { title: "파일 목록 | 한빛 파일 서버" };
 
@@ -38,11 +33,10 @@ async function FolderView({ params }: { params: Promise<{ path?: string[] }> }) 
   const { path: segments } = await params;
   const folderPath = toFolderPath(segments);
 
-  // proxy의 쿠키 검사는 1차 확인일 뿐이므로 여기서 세션이 진짜인지 다시 확인한다
-  const session = await auth.api.getSession({ headers: await headers() });
-  if (!session) redirect(`/login?next=${encodeURIComponent(folderHref(folderPath))}`);
+  const session = await requireSession(folderHref(folderPath));
 
-  const listing = await getFolderListing(folderPath);
+  const access = await getAccess(session.user);
+  const listing = await getFolderListing(folderPath, access);
   if (!listing) notFound();
 
   const crumbs = folderPath.split("/").filter(Boolean);
@@ -52,9 +46,17 @@ async function FolderView({ params }: { params: Promise<{ path?: string[] }> }) 
     <>
       <div className="mb-6 flex flex-wrap items-center justify-end gap-3 text-sm text-zinc-600 dark:text-zinc-400">
         <span>
-          <span className="font-medium text-zinc-900 dark:text-zinc-50">{session.user.name}</span>{" "}
-          ({session.user.email})
+          <span className="font-medium text-zinc-900 dark:text-zinc-50">{session.user.name}</span>
+          {session.user.department && <> · {session.user.department}</>} ({session.user.email})
         </span>
+        {session.user.role === "admin" && (
+          <Link
+            href="/admin/permissions"
+            className="rounded-full border border-zinc-300 px-4 py-1.5 text-sm font-medium text-zinc-700 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:text-zinc-300 dark:hover:bg-zinc-800"
+          >
+            권한 관리
+          </Link>
+        )}
         <SignOutButton />
       </div>
 
@@ -128,7 +130,14 @@ async function FolderView({ params }: { params: Promise<{ path?: string[] }> }) 
               <tbody className="divide-y divide-zinc-100 dark:divide-zinc-800">
                 {listing.files.map((file) => (
                   <tr key={file.id}>
-                    <td className="px-4 py-3 font-medium text-zinc-900 dark:text-zinc-50">{file.name}</td>
+                    <td className="px-4 py-3 font-medium">
+                      <Link
+                        href={fileHref(file.id)}
+                        className="text-zinc-900 hover:text-blue-600 hover:underline dark:text-zinc-50 dark:hover:text-blue-400"
+                      >
+                        {file.name}
+                      </Link>
+                    </td>
                     <td className="px-4 py-3">
                       <span className="rounded-md bg-zinc-100 px-2 py-0.5 font-mono text-xs uppercase text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300">
                         {file.type}

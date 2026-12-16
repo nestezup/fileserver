@@ -22,6 +22,34 @@
       "when": 1797399172421,
       "tag": "0002_modern_manta",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1797400375437,
+      "tag": "0003_flimsy_hobgoblin",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1797402064213,
+      "tag": "0004_orange_unicorn",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1797402512777,
+      "tag": "0005_user_folder_permissions",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1797402521731,
+      "tag": "0006_drop_department_permissions",
+      "breakpoints": true
     }
   ]
 }

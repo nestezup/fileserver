@@ -1,4 +1,5 @@
-import { integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { index, integer, sqliteTable, text, uniqueIndex } from "drizzle-orm/sqlite-core";
+import { user } from "./auth-schema.ts";
 
 export const files = sqliteTable(
   "files",
@@ -23,3 +24,24 @@ export const files = sqliteTable(
 
 export type FileRecord = typeof files.$inferSelect;
 export type NewFileRecord = typeof files.$inferInsert;
+
+/**
+ * 사용자에게 직접 허용한 폴더. 폴더 권한은 그 아래 하위 폴더에도 적용된다
+ * (예: "/영업" 권한이 있으면 "/영업/캠퍼스"도 볼 수 있다).
+ * 관리자(user.role = "admin")는 이 표와 상관없이 모든 폴더를 본다.
+ */
+export const folderUserPermissions = sqliteTable(
+  "folder_user_permissions",
+  {
+    id: integer("id").primaryKey({ autoIncrement: true }),
+    userId: text("userId")
+      .notNull()
+      .references(() => user.id, { onDelete: "cascade" }),
+    /** 볼 수 있는 폴더 경로 (예: /영업) */
+    folder: text("folder").notNull(),
+  },
+  (t) => [
+    uniqueIndex("folder_user_permissions_user_folder_unique").on(t.userId, t.folder),
+    index("folder_user_permissions_folder_idx").on(t.folder),
+  ],
+);

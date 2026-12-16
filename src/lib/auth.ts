@@ -21,6 +21,14 @@ export const auth = betterAuth({
     disableSignUp: true,
     minPasswordLength: 8,
   },
+  user: {
+    additionalFields: {
+      // 부서는 관리자만 정한다. 사용자가 API로 바꿀 수 없도록 input: false.
+      department: { type: "string", required: false, input: false },
+      // 역할도 관리자만 정한다. admin이면 모든 폴더를 본다.
+      role: { type: "string", required: false, defaultValue: "member", input: false },
+    },
+  },
   trustedOrigins,
   plugins: [nextCookies()],
 });
