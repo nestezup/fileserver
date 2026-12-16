@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX `files_folder_name_unique` ON `files` (`folder`,`name`);

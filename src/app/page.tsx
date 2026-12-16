@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 const features = [
   {
     icon: "🔍",
@@ -31,12 +33,12 @@ export default function Home() {
         <p className="mt-6 text-lg text-zinc-600 sm:text-xl dark:text-zinc-400">
           팀의 모든 파일을 한곳에서 찾고, 열고, 내려받고, 안전하게 나누세요.
         </p>
-        <a
-          href="#features"
+        <Link
+          href="/files"
           className="mt-10 inline-flex h-12 items-center justify-center rounded-full bg-blue-600 px-8 text-base font-semibold text-white transition-colors hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
         >
           시작하기
-        </a>
+        </Link>
       </section>
 
       <section
