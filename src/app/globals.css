@@ -1,26 +1,84 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/*
+ * 디자인 시안 A — "종이와 잉크"
+ * 따뜻한 미색 종이 위에 테라코타 잉크로 쓴 사내 문서 분위기.
+ * 화면 코드는 그대로 두고, 아래 색·모서리 토큰만 바꿔 모든 화면에 적용한다.
+ *   zinc  → 종이/먹색 (배경, 글자, 테두리)
+ *   blue  → 테라코타 잉크 (버튼, 링크, 강조)
+ */
+
+/* 밝은 종이 테마로 고정한다: dark: 클래스는 .dark가 붙을 때만 쓰이고, 이 시안은 붙이지 않는다 */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --color-white: #fffdf8;
+
+  --color-zinc-50: #f8f4ea;
+  --color-zinc-100: #efe8d9;
+  --color-zinc-200: #e2d9c5;
+  --color-zinc-300: #cfc3a9;
+  --color-zinc-400: #a59880;
+  --color-zinc-500: #7b705e;
+  --color-zinc-600: #5c5347;
+  --color-zinc-700: #443d34;
+  --color-zinc-800: #2e2923;
+  --color-zinc-900: #201c17;
+  --color-zinc-950: #15120e;
+
+  --color-blue-50: #fbefe8;
+  --color-blue-100: #f5d9ca;
+  --color-blue-200: #ecb89c;
+  --color-blue-300: #df9570;
+  --color-blue-400: #cf774c;
+  --color-blue-500: #bb5f34;
+  --color-blue-600: #a24c25;
+  --color-blue-700: #843d1f;
+  --color-blue-800: #67301a;
+  --color-blue-900: #4a2314;
+  --color-blue-950: #2c140b;
+
+  --radius-md: 3px;
+  --radius-lg: 4px;
+  --radius-xl: 6px;
+  --radius-2xl: 8px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-geist-sans), "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --font-serif: var(--font-serif-kr), "Batang", serif;
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: var(--color-zinc-50);
+  --foreground: var(--color-zinc-900);
+  color-scheme: light;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
+  /* 종이 결: 아주 옅은 가로줄 */
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0 31px,
+    rgb(162 76 37 / 0.035) 31px 32px
+  );
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* 제목은 명조로: 신문·사내보 느낌 */
+h1,
+h2 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+::selection {
+  background: var(--color-blue-100);
+  color: var(--color-blue-900);
 }

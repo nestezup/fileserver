@@ -8,8 +8,9 @@ export const metadata = { title: "로그인 | 한빛 파일 서버" };
 
 export default function LoginPage() {
   return (
-    <main className="flex flex-1 items-center justify-center bg-zinc-50 px-6 py-16 dark:bg-zinc-950">
-      <div className="w-full max-w-sm">
+    <main className="flex flex-1 items-center justify-center px-6 py-16">
+      {/* 시안 A: 서류 한 장 — 위쪽 잉크 띠와 종이 그림자 */}
+      <div className="w-full max-w-md border border-zinc-300 border-t-4 border-t-blue-600 bg-white p-8 shadow-[0_1px_0_var(--color-zinc-200),0_12px_32px_-12px_rgb(68_61_52/0.25)] sm:p-10">
         <Link
           href="/"
           className="text-sm font-medium text-blue-600 hover:underline dark:text-blue-400"
