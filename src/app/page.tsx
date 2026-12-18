@@ -62,6 +62,8 @@ export default function Home() {
           </article>
         ))}
       </section>
+
+      <p className="mt-12 border-t border-zinc-300 pt-4 text-xs text-zinc-500">GitHub 동기화 확인</p>
     </main>
   );
 }
